@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>作答</title><style>
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#FFF9EE;color:#1d2b36}
+h1{background:#1F5A72;color:#fff;margin:0;padding:16px 20px;font-size:26px}
+.wrap{padding:16px;max-width:1100px;margin:0 auto}
+.q{background:#fff;border:3px solid #cfd8dc;border-radius:16px;padding:14px;margin:0 0 14px}
+.qt{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.5}
+.ob{display:block;width:100%;text-align:left;font-size:22px;padding:14px;margin:8px 0;border:3px solid #90a4ae;border-radius:12px;background:#fff}
+.row{display:flex;gap:10px}.row .ob{flex:1;text-align:center}
+.ob.sel{background:#E65100;color:#fff;border-color:#E65100}
+.ob i{font-style:normal;font-weight:900;margin-right:8px}
+#send{width:100%;font-size:28px;font-weight:900;padding:18px;border:0;border-radius:16px;background:#1F5A72;color:#fff}
+#send:disabled{background:#b0bec5}
+.msg{font-size:24px;text-align:center;margin:20px 0;font-weight:700;color:#2e7d32}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.big{font-size:30px;font-weight:900}
+.btn{font-size:22px;padding:10px 18px;border-radius:12px;border:0;background:#E65100;color:#fff;font-weight:700}
+.btn.g{background:#546e7a}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:20px}
+.bar .l{width:360px}.bar .tr{flex:1;background:#eceff1;border-radius:8px;height:34px;position:relative}
+.bar .f{background:#90a4ae;height:100%;border-radius:8px}
+.bar .n{width:70px;font-weight:900}
+.rev .bar.ok .f{background:#2e7d32}.rev .bar.ok .l{color:#2e7d32;font-weight:900}
+.ev{display:none;font-size:19px;color:#E65100;margin-top:6px}.rev .ev{display:block}
+.ck{display:none}.rev .ck{display:inline}
+.pct{display:none;font-size:20px;font-weight:900;color:#2e7d32}.rev .pct{display:inline}
+</style></head><body><div id="app"></div><script>
+var EXEC='https://script.google.com/macros/s/AKfycbz4jDYxe7SZjkTfWfm57Fdgker070wXQKrOK1IUrNX4Zh7q4cgvwRjmf1j8ICPO_R37/exec';
+var SETS = {
+  warm: {
+    title: '暖身：作者是照什麼順序，帶我們聽課文裡的聲音？',
+    qs: [{
+      q: '作者是照什麼順序，帶我們聽課文裡的聲音？',
+      o: ['從大聲的，寫到小聲的', '從身邊常聽到的，寫到耳朵聽不到的', '從耳朵聽不到的，寫到身邊常聽到的', '從城市的聲音，寫到大自然的聲音'],
+      a: 3, ev: '第1段先寫耳朵聽不到的細響，後面才寫身邊天天有的聲音。'
+    }]
+  },
+  quiz: {
+    title: 'AI 說的對嗎？五題小測驗（1 採用　2 再查　3 不採用）',
+    qs: [
+      { q: '課文第 1 段說，蒲公英梳頭的聲音像打雷一樣大。', o: ['採用', '再查', '不採用'], a: 3, ev: '第 1 段寫的是「像磨砂紙那樣沙沙的一陣細響」，「打雷」是 AI 編的。' },
+      { q: '「雨點打在玻璃窗上」寫在第 12 段，作者要我們自己去聽、去玩，所以放在④用心玩的聲音。', o: ['採用', '再查', '不採用'], a: 1, ev: '第 11 段「試著玩玩看」，第 12 段有原句。' },
+      { q: '課文第 6 段說：清道夫掃落葉的聲音很吵，所以大家都聽不到。', o: ['採用', '再查', '不採用'], a: 3, ev: '第 6 段只寫「你總該聽到些什麼吧？」，沒寫「很吵」「聽不到」。' },
+      { q: '第 7 段說開門、關燈、上樓梯、翻書是「隨時在你身邊發出的響聲」，所以是③容易忽略的聲音。', o: ['採用', '再查', '不採用'], a: 1, ev: '第 7 段原句：「這些隨時在你身邊發出的響聲，你怎麼不會聽見呢？」' },
+      { q: '「噗！」是小果實掉下來的聲音，所以一定是大自然的聲音。', o: ['採用', '再查', '不採用'], a: 2, ev: '作者寫在第 1–2 段，「一定」說得太滿，要回課文再查。' }
+    ]
+  }
+};
+var q=new URLSearchParams(location.search),M=SETS[q.get('m')]?q.get('m'):'quiz';
+var C={m:M,t:0,set:SETS[M]},S=C.set,app=document.getElementById('app');
+document.title=M==='warm'?'暖身作答':'小測驗作答';
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var id;try{id=localStorage.getItem('l11id');if(!id){id=Math.random().toString(36).slice(2,10);localStorage.setItem('l11id',id)}}catch(e){id=Math.random().toString(36).slice(2,10)}
+
+ var pick=S.qs.map(function(){return 0});
+ var h='<h1>'+esc(S.title)+'</h1><div class="wrap">';
+ S.qs.forEach(function(q,i){h+='<div class="q"><div class="qt">'+(S.qs.length>1?'第 '+(i+1)+' 題　':'')+esc(q.q)+'</div><div class="'+(q.o.length<=3?'row':'')+'">';
+  q.o.forEach(function(o,k){h+='<button class="ob" data-i="'+i+'" data-k="'+(k+1)+'"><i>'+(k+1)+'</i>'+esc(o)+'</button>'});h+='</div></div>'});
+ h+='<button id="send" disabled>送出</button><div class="msg" id="msg"></div></div>';app.innerHTML=h;
+ var send=document.getElementById('send'),msg=document.getElementById('msg');
+ app.addEventListener('click',function(e){var b=e.target.closest('.ob');if(!b)return;var i=+b.dataset.i;pick[i]=+b.dataset.k;
+  [].forEach.call(app.querySelectorAll('.ob[data-i="'+i+'"]'),function(x){x.classList.toggle('sel',x===b)});
+  send.disabled=pick.indexOf(0)>=0;send.textContent=send.disabled?'每一題都選好才能送出':'送出'});
+ send.textContent=S.qs.length>1?'每一題都選好才能送出':'選好再送出';
+ send.onclick=function(){send.disabled=true;send.textContent='送出中…';
+  fetch(EXEC,{method:'POST',mode:'no-cors',body:new URLSearchParams({m:C.m,id:id,ans:pick.join('')})})
+  .then(function(){send.textContent='已送出';msg.textContent='送出成功！可以改答案再按一次送出。';send.disabled=false})
+  .catch(function(){send.disabled=false;send.textContent='再按一次送出';msg.textContent='沒送成功，請再按一次。'})};
+
+</script></body></html>
