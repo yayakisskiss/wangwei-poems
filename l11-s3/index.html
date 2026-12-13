@@ -1367,6 +1367,11 @@ html,body{
 /* ==================== 美編皮膚結束 ==================== */
 /* 修正：直卡編號不要外圈 */
 .ladder .rung i{box-shadow:none;border-radius:0;text-shadow:0 3px 0 #0003}
+
+/* 主旨先遮住：美編皮膚蓋掉了 .theme.hide，這裡加強 */
+.band.theme{position:relative}
+.band.theme.hide{color:transparent !important;background:repeating-linear-gradient(45deg,#cfe3f5,#cfe3f5 14px,#E3F2FD 14px,#E3F2FD 28px) !important}
+.band.theme.hide::after{content:"點這裡揭開主旨";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#174D70;font-size:44px}
 </style></head><body>
 <div id="view"><div id="stage">
 <section class="slide" id="s1" data-n="1" aria-label="第1頁">
